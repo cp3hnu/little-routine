@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { ChildForm } from "./child-form";
 import { useI18n } from "./locale-provider";
 import { Modal } from "./modal";
 import { EmptyChildren } from "./empty-children";
-import { TimePicker } from "./time-picker";
 
 type Child = {
   id: string;
@@ -224,7 +224,6 @@ export function SettingsPanel({
 
       <Modal open={addOpen} title={t.addChild} onClose={() => setAddOpen(false)}>
         <ChildForm
-          t={t}
           name={name}
           wake={wake}
           sleep={sleep}
@@ -239,7 +238,6 @@ export function SettingsPanel({
 
       <Modal open={!!editChild} title={t.editChild} onClose={() => setEditChild(null)}>
         <ChildForm
-          t={t}
           name={name}
           wake={wake}
           sleep={sleep}
@@ -251,57 +249,6 @@ export function SettingsPanel({
           onSave={updateChild}
         />
       </Modal>
-    </div>
-  );
-}
-
-function ChildForm({
-  t,
-  name,
-  wake,
-  sleep,
-  setName,
-  setWake,
-  setSleep,
-  saving,
-  onCancel,
-  onSave,
-}: {
-  t: ReturnType<typeof useI18n>["t"];
-  name: string;
-  wake: string;
-  sleep: string;
-  setName: (v: string) => void;
-  setWake: (v: string) => void;
-  setSleep: (v: string) => void;
-  saving: boolean;
-  onCancel: () => void;
-  onSave: () => void;
-}) {
-  return (
-    <div className="space-y-3">
-      <div>
-        <label className="label">{t.childName}</label>
-        <input className="input" value={name} onChange={(e) => setName(e.target.value)} required />
-      </div>
-      <div className="grid grid-cols-2 gap-3">
-        <div>
-          <label className="label">{t.targetWake}</label>
-          <TimePicker value={wake} onChange={setWake} />
-        </div>
-        <div>
-          <label className="label">{t.targetSleep}</label>
-          <TimePicker value={sleep} onChange={setSleep} />
-        </div>
-      </div>
-      <div className="flex gap-2 pt-1">
-        <button type="button" className="btn btn-ghost flex-1" onClick={onCancel}>
-          {t.cancel}
-        </button>
-        <button type="button" className="btn btn-primary flex-1" disabled={saving || !name.trim()} onClick={onSave}>
-          {t.save}
-        </button>
-      </div>
     </div>
   );
 }

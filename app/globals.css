@@ -1031,7 +1031,7 @@ a {
 }
 
 .empty-children-copy {
-  max-width: 18rem;
+  max-width: min(100%, 24rem);
 }
 
 .empty-children-kicker {
