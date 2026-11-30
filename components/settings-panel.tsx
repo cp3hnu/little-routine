@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { PencilIcon, Trash2Icon } from "lucide-react";
 import { useState } from "react";
 import { ChildForm } from "./child-form";
 import { useI18n } from "./locale-provider";
@@ -160,24 +161,32 @@ export function SettingsPanel({
             {children.map((child) => (
               <li
                 key={child.id}
-                className="flex items-center justify-between gap-3 rounded-2xl border border-(--border) px-3 py-3"
+                className="flex items-center gap-2 rounded-2xl border border-(--border) px-3 py-3"
               >
-                <div>
-                  <div className="font-semibold">{child.name}</div>
-                  <div className="text-xs text-(--muted)">
+                <div className="min-w-0 flex-1">
+                  <div className="truncate font-semibold">{child.name}</div>
+                  <div className="truncate text-xs text-(--muted)">
                     {t.wake} {child.targetWakeTime} · {t.sleep} {child.targetSleepTime}
                   </div>
                 </div>
-                <div className="flex gap-2">
-                  <button type="button" className="btn btn-ghost px-3 py-1 text-sm" onClick={() => openEdit(child)}>
-                    {t.editChild}
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <button
+                    type="button"
+                    className="icon-btn"
+                    aria-label={t.editChild}
+                    title={t.editChild}
+                    onClick={() => openEdit(child)}
+                  >
+                    <PencilIcon className="size-4" aria-hidden="true" />
                   </button>
                   <button
                     type="button"
-                    className="btn btn-ghost px-3 py-1 text-sm"
+                    className="icon-btn icon-btn-danger"
+                    aria-label={t.delete}
+                    title={t.delete}
                     onClick={() => removeChild(child.id)}
                   >
-                    {t.delete}
+                    <Trash2Icon className="size-4" aria-hidden="true" />
                   </button>
                 </div>
               </li>
