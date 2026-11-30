@@ -117,8 +117,8 @@ export function AppShell({
   return (
     <div
       className={cn(
-        "mx-auto flex min-h-screen max-w-3xl flex-col px-4 pt-4",
-        showNav ? "pb-28 md:pb-6" : "pb-6",
+        "app-shell mx-auto flex min-h-screen max-w-3xl flex-col",
+        showNav ? "app-shell-with-nav" : "app-shell-plain",
       )}
     >
       <header className="mb-4 flex items-center justify-between gap-3">
@@ -143,7 +143,7 @@ export function AppShell({
       <main className="flex flex-1 flex-col">{children}</main>
 
       {showNav ? (
-        <nav className="fixed inset-x-0 bottom-0 border-t border-(--border) bg-[color-mix(in_oklab,var(--bg-elevated)_90%,transparent)] backdrop-blur-md md:hidden">
+        <nav className="app-tabbar fixed inset-x-0 bottom-0 border-t border-(--border) bg-[color-mix(in_oklab,var(--bg-elevated)_90%,transparent)] backdrop-blur-md md:hidden">
           <div className="mx-auto grid max-w-3xl grid-cols-3 gap-1 px-3 py-2">
             {links.map((link) => {
               const active =
